@@ -4,4 +4,10 @@
     <Project Path="src/OrderService/OrderService.csproj" />
     <Project Path="src/PaymentService/PaymentService.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OrderService.Tests/OrderService.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/LoadGenerator/LoadGenerator.csproj" />
+  </Folder>
 </Solution>
