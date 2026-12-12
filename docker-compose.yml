@@ -1,0 +1,25 @@
+name: resilience-demo
+
+services:
+  payment-service:
+    build: src/PaymentService
+    ports: ["8081:8080"]
+
+  catalog-service:
+    build: src/CatalogService
+    ports: ["8082:8080"]
+
+  order-service:
+    build: src/OrderService
+    ports: ["8080:8080"]
+    environment:
+      Services__Payments: http://payment-service:8080
+      Services__Catalog: http://catalog-service:8080
+    depends_on: [payment-service, catalog-service]
+
+  # Not started by "docker compose up". Run it with: docker compose run --rm load-generator
+  load-generator:
+    build: tools/LoadGenerator
+    profiles: [load]
+    # entrypoint, not command: options given to "run" are added after the URL instead of replacing it
+    entrypoint: ["dotnet", "LoadGenerator.dll", "--url", "http://order-service:8080"]
