@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/CatalogService/CatalogService.csproj" />
+    <Project Path="src/OrderService/OrderService.csproj" />
     <Project Path="src/PaymentService/PaymentService.csproj" />
   </Folder>
 </Solution>
