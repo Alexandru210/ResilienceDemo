@@ -20,7 +20,8 @@ public static class ResiliencePipelines
         {
             var logger = CreateLogger(context, "payments");
 
-            // 1. Fallback: the payment could not be made now, so accept the order and charge it later.
+            // 1. Fallback: the payment could not be made now, so accept the order without it.
+            // Charging it later would be the job of a background process, which this demo does not have.
             pipeline.AddFallback(new FallbackStrategyOptions<HttpResponseMessage>
             {
                 // Only technical failures. A 400 (invalid card) is a valid answer and must reach the caller.

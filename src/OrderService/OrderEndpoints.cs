@@ -45,7 +45,7 @@ public static class OrderEndpoints
         if (response.StatusCode == HttpStatusCode.BadRequest)
             return Results.BadRequest(new OrderResponse(orderId, "Rejected", amount, IsFallback: false));
 
-        // Only the fallback of the resilient variant answers 202: the order is kept, the payment comes later.
+        // Only the fallback of the resilient variant answers 202: the order is accepted without a payment.
         if (response.StatusCode == HttpStatusCode.Accepted)
             return Results.Ok(new OrderResponse(orderId, "PendingPayment", amount, IsFallback: true));
 
